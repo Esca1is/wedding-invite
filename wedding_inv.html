@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KYZ UZATUU & WEDDING DAY | ERKEAYIM & ASKARBEK</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fef9f6, #ffdede);
+    font-family: 'Montserrat', sans-serif;
+    color: #4a3f3f;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255,255,255,0.9);
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    animation: fadeIn 2s ease-in-out;
+    max-width: 600px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    margin-bottom: 15px;
+    color: #d46a6a;
+    animation: slideDown 1.5s ease;
+}
+
+h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    margin-bottom: 25px;
+    color: #7a5a5a;
+    animation: fadeUp 2s ease forwards;
+    opacity: 0;
+}
+
+p {
+    font-size: 18px;
+    margin: 8px 0;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards;
+}
+
+p:nth-child(3) { animation-delay: 0.5s; }
+p:nth-child(4) { animation-delay: 1s; }
+p:nth-child(5) { animation-delay: 1.5s; }
+
+#textBlock {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #5a4a4a;
+    opacity: 0;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 2s;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #d46a6a;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    animation: fadeUp 2s ease forwards;
+    animation-delay: 2.5s;
+}
+
+button:hover {
+    background: #b54f4f;
+    transform: scale(1.1);
+}
+
+#timer {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: 300;
+    color: #7a5a5a;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideDown { from { transform: translateY(-50px); opacity:0;} to { transform: translateY(0); opacity:1; } }
+@keyframes fadeUp { from { transform: translateY(30px); opacity:0;} to { transform: translateY(0); opacity:1; } }
+
+/* Конфетти-сердечки */
+.heart {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #d46a6a;
+    transform: rotate(-45deg);
+    animation: floatUp 5s linear infinite;
+}
+.heart::before, .heart::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #d46a6a;
+    border-radius: 50%;
+}
+.heart::before { top: -5px; left: 0; }
+.heart::after { top: 0; left: 5px; }
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(-45deg); opacity:1; }
+    100% { transform: translateY(-50px) rotate(-45deg); opacity:0; }
+}
+
+/* Кнопка музыки */
+#audioControl {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #d46a6a;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    z-index: 10;
+}
+#audioControl:hover { background: #b54f4f; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>KYZ UZATUU & WEDDING DAY 💕</h1>
+    <h2>ERKEAYIM & ASKARBEK</h2>
+    <p>28 марта 2026 года</p>
+    <p>Ресторан “ARIA”, г.Бишкек, ул. Юнусалиева 33</p>
+    <p>Начало мероприятия: 17:00</p>
+    <div id="timer"></div>
+
+    <div id="textBlock">
+        <p>Когда две судьбы становятся одной,<br>рождается новая история любви.</p>
+        <p>Аскар и Эркеайым<br>с радостью приглашают вас стать частью особенного дня,<br>когда наши сердца соединятся навсегда.</p>
+        <p>Ваше присутствие станет для нас самым ценным подарком.</p>
+    </div>
+
+    <button onclick="alert('Ждём тебя на нашем празднике! 🎊')">Подтвердить участие</button>
+</div>
+
+<!-- Фоновая музыка -->
+<audio id="bgMusic" loop autoplay>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2f79fcd558.mp3?filename=happy-ukulele-6296.mp3" type="audio/mpeg">
+</audio>
+<button id="audioControl" onclick="toggleMusic()">⏸️ Остановить музыку</button>
+
+<script>
+// Таймер
+const eventDate = new Date("Mar 28, 2026 17:00:00").getTime();
+setInterval(function() {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+    document.getElementById("timer").innerHTML =
+        "До свадьбы осталось: " + days + "д " + hours + "ч " + minutes + "м";
+}, 1000);
+
+// Конфетти-сердечки
+for(let i = 0; i < 50; i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (Math.random()*5 + 3) + "s";
+    heart.style.width = heart.style.height = (Math.random()*10 + 8) + "px";
+    document.body.appendChild(heart);
+}
+
+// Управление музыкой
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("audioControl");
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+        btn.textContent = "⏸️ Остановить музыку";
+    } else {
+        music.pause();
+        btn.textContent = "▶️ Включить музыку";
+    }
+}
+</script>
+
+</body>
+</html>
